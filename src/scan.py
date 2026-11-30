@@ -34,8 +34,8 @@ import serial.tools.list_ports
 def find_muC():
     for port in serial.tools.list_ports.comports():
         print(f"Found port: {port.device}, description: {port.description}")
-        if 'Arduino' in port.description or 'CH340' in port.description:
-            return port.device
+        #if 'Arduino' in port.description or 'CH340' in port.description:
+        return port.device
     return None
 
 def connect_muC(port, baudrate=9600, retries=3):
@@ -54,15 +54,21 @@ def connect_muC(port, baudrate=9600, retries=3):
             time.sleep(1)
     raise ConnectionError(f"Could not connect to muC on {port}")
 
-def trigger_advance():
+def trigger_advance(muC):
         # Send the command to advance the film
         muC.write(b'ADVANCE\n')
         # Wait for the scanner to acknowledge
-        response = muC.readline().decode().strip()
-        if response != 'OK':
-            print(f"Unexpected response from scanner: {response}")
-        else:
-            print("Film advanced successfully.")
+        while True:
+            response = muC.readline().decode().strip()
+            if response == 'OK':
+                print("Film advanced successfully.")
+                break
+            elif response == 'ERROR':
+                print("Error occurred while advancing film.")
+                continue
+            else:
+                print(f"Unexpected response from scanner: {response}")
+                continue
 
 def _prompt_choice(prompt: str, count: int) -> int:
     while True:
@@ -228,7 +234,7 @@ def main() -> int:
                 ir_path = save_gray16_tiff(image.ir, out / f"ir_{i + 1}.tif", dpi=image.dpi)
                 print(f"IR plane {image.ir.shape} → {ir_path}")
 
-            trigger_advance()
+            trigger_advance(muC)
 
     return 0
 

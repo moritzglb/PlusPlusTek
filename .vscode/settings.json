@@ -11,5 +11,12 @@
     "**/.git/*.lock": true
   },
   "git.autofetch": false,
-  "git.autorefresh": false
+  "git.autorefresh": false,
+  "python-envs.pythonProjects": [
+    {
+      "path": ".",
+      "envManager": "ms-python.python:system",
+      "packageManager": "ms-python.python:pip"
+    }
+  ]
 }
