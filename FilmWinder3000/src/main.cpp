@@ -3,10 +3,10 @@
 
 const int stepsPerRevolution = 2048;
 
-#define IN1 43
-#define IN2 6
-#define IN3 5
-#define IN4 4
+#define IN1 9
+#define IN2 8
+#define IN3 7
+#define IN4 44
 
 Stepper myStepper(stepsPerRevolution, IN1, IN3, IN2, IN4);
 
