@@ -11,7 +11,7 @@ const int stepsPerRevolution = 2048;
 Stepper myStepper(stepsPerRevolution, IN1, IN3, IN2, IN4);
 
 int dist = 38; //mm of movement
-float diameter = 7; //mm diameter of drive
+float diameter = 16; //mm diameter of drive
 int steps = dist/(diameter*3.14159) * stepsPerRevolution;
 
 int settling = 100; //ms of settling time before OK is given to scanner for next scan
